@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ping évolution</title>
+  <meta name="description" content="60 réseaux de neurones apprennent à jouer au ping-pong par évolution.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ping évolution</h1>
+    <p>60 IA reçoivent la même balle, une case par IA. La table montre le champion, en bleu ciel, et 7 autres.</p>
+  </header>
+
+  <div class="tally">
+    <div id="cells" aria-hidden="true"></div>
+    <p id="message"></p>
+  </div>
+
+  <canvas id="scene" aria-label="Table de ping-pong vue de côté, avec le champion et 7 autres raquettes"></canvas>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Vitesse">
+      <button data-speed="0">Pause</button>
+      <button data-speed="1" aria-pressed="true">×1</button>
+      <button data-speed="4">×4</button>
+      <button data-speed="turbo">Turbo</button>
+    </div>
+    <label><input type="checkbox" id="solo"> Champion seul</label>
+    <button id="reset">Repartir de zéro</button>
+    <p class="hint">Clique à droite du filet pour choisir d'où part la prochaine balle.</p>
+  </div>
+
+  <main>
+    <section>
+      <h2>Génération <span id="generation">1</span>, balle <span id="ball">1</span> sur 6</h2>
+      <p>Balles réussies à la génération précédente : <strong id="rate">aucune donnée</strong></p>
+      <canvas id="chart" aria-label="Courbe du taux de réussite par génération"></canvas>
+    </section>
+    <section>
+      <h2>Le cerveau du champion</h2>
+      <p>Bleu ciel : signal positif. Rouge : signal négatif.</p>
+      <canvas id="brain" aria-label="Réseau de neurones du champion"></canvas>
+    </section>
+  </main>
+
+  <script src="js/network.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/evolution.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

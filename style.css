@@ -1,0 +1,91 @@
+:root {
+  --ink: #1d2422;
+  --wall: #dde2dc;
+  --floor: #9c3b2e;
+  --table: #1f4e8c;
+  --sky: #1fa2e6;
+  --miss: #b3202c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.45 "Avenir Next", "Segoe UI", Ubuntu, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 18px 24px 0;
+}
+
+h1 { margin: 0; font-size: 28px; font-weight: 700; }
+h2 { margin: 0 0 2px; font-size: 18px; font-variant-numeric: tabular-nums; }
+p { margin: 0; }
+
+canvas { display: block; width: 100%; }
+#scene { aspect-ratio: 2.4; max-height: 62vh; cursor: crosshair; }
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 14px 24px 0;
+}
+
+#cells {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 3px;
+  width: min(100%, 387px);
+}
+
+#cells i { aspect-ratio: 1; border: 1px solid #8c9690; }
+#cells .ok { background: var(--sky); border-color: var(--sky); }
+#cells .miss { background: var(--miss); border-color: var(--miss); }
+#cells .out { opacity: 0.2; }
+#message { font-variant-numeric: tabular-nums; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 24px;
+  background: var(--floor);
+  color: #fff;
+}
+
+.group { display: flex; }
+.group button + button { border-left: 0; }
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: rgb(255 255 255 / 15%); }
+button[aria-pressed="true"] { background: #fff; color: var(--floor); }
+button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+input { width: 18px; height: 18px; accent-color: var(--sky); }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 32px 48px;
+  padding: 24px;
+}
+
+#chart, #brain { height: 230px; margin-top: 12px; }
