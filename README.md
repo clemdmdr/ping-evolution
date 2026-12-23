@@ -74,3 +74,5 @@ plus de 90 %.
 - L'évolution reste parfois bloquée sur une stratégie médiocre (le sixième cas
   plafonne vers 30 %). Le bouton « Repartir de zéro » relance une population.
 - La physique est simplifiée : ni effet, ni frottement de l'air.
+
+Projet d'initiation aux réseaux de neurones - Réalisé avec l'aide d'assistants IA
